@@ -1,0 +1,32 @@
+[project]
+name = "auto-test-e-commerce-web"
+version = "0.1.0"
+description = "Enterprise E2E test automation framework — Python + Playwright + pytest"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--screenshot=only-on-failure",
+    "--video=retain-on-failure",
+    "--tracing=retain-on-failure",
+    "--output=reports/artifacts",
+    "--html=reports/report.html",
+    "--self-contained-html",
+]
+markers = [
+    "smoke: critical-path checks, run on every commit",
+    "regression: full functional coverage",
+    "e2e: complete user journeys across multiple pages",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = [".venv", "reports", "logs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "RUF"]

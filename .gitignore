@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Test outputs
+reports/
+logs/
+test-results/
+allure-results/
+allure-report/
+.pytest_cache/
+
+# Local configuration & secrets
+.env
+
+# IDE
+.idea/
+.vscode/
